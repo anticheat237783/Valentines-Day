@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+<style>
+  body { 
+    text-align: center; 
+    font-family: sans-serif; 
+    background: white; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    height: 100vh; 
+    margin: 0;
+    overflow: hidden;
+  }
+  h1 { font-size: 2.5em; margin: 20px 0; }
+  button { 
+    padding: 15px 30px; 
+    font-size: 1.2em; 
+    margin: 10px; 
+    cursor: pointer; 
+    border: none; 
+    border-radius: 8px; 
+    transition: transform 0.2s ease;
+  }
+  #yesBtn { background: red; color: white; }
+  #noBtn { background: white; color: red; border: 2px solid red; }
+  img { 
+    max-width: 250px; 
+    margin-bottom: 20px; 
+    border: 3px solid black; 
+    border-radius: 8px;
+  }
+  #warning { margin-top: 15px; font-style: italic; color: black; }
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+  .particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: shoot 1s ease-out forwards;
+  }
+  @keyframes shoot {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <!-- Initial image -->
+  <img src="https://i.pinimg.com/736x/5f/c0/01/5fc001c80ff0a2a852ad83260552356c.jpg" alt="Cute cat with roses">
+  
+  <h1>Will you be my Valentine? 💌</h1>
+  <button id="yesBtn">Yes ❤️</button>
+  <button id="noBtn">No 💔</button>
+  <div id="warning">Don't try to choose no</div>
+
+<script>
+let yesSize = 1;
+let noSize = 1;
+let messages = [
+  "Are you sure?",
+  "Please 🥺",
+  "Think again...",
+  "But we’d be cute together!",
+  "Don’t break my heart 💔",
+  "Last chance!",
+  "You know you want to ❤️"
+];
+let msgIndex = 0;
+
+document.getElementById("noBtn").addEventListener("click", () => {
+  yesSize += 0.2;
+  noSize -= 0.1;
+  document.getElementById("yesBtn").style.transform = `scale(${yesSize})`;
+  document.getElementById("noBtn").style.transform = `scale(${Math.max(noSize, 0.3)})`;
+
+  document.getElementById("noBtn").textContent = messages[msgIndex];
+  msgIndex = (msgIndex + 1) % messages.length;
+});
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+  document.body.innerHTML = `
+    <img src="https://i.pinimg.com/736x/19/39/f6/1939f6b39fb36795b3f26a97c14744c6.jpg" 
+         alt="Celebration cat" 
+         style="max-width:250px; border:3px solid black; border-radius:8px; margin-bottom:20px;">
+    <h1>I'm glad you said yes 😊</h1>
+    <h1>I love you Elza ❤️</h1>
+  `;
+
+  // Hearts animation
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }, 300);
+
+  // Fireworks animation
+  setInterval(() => {
+    let centerX = Math.random() * window.innerWidth;
+    let centerY = Math.random() * window.innerHeight;
+    for (let i = 0; i < 20; i++) {
+      let angle = (i / 20) * 2 * Math.PI;
+      let distance = 100 + Math.random() * 50;
+      let x = Math.cos(angle) * distance + "px";
+      let y = Math.sin(angle) * distance + "px";
+      let particle = document.createElement("div");
+      particle.className = "particle";
+      particle.style.left = centerX + "px";
+      particle.style.top = centerY + "px";
+      particle.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      particle.style.setProperty("--x", x);
+      particle.style.setProperty("--y", y);
+      document.body.appendChild(particle);
+      setTimeout(() => particle.remove(), 1000);
+    }
+  }, 1500);
+});
+</script>
+</body>
+</html>
